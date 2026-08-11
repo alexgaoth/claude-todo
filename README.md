@@ -27,8 +27,9 @@ git clone https://github.com/alexgaoth/claude-todo.git ~/Documents/claude-todo
 ~/Documents/claude-todo/install.sh
 ```
 
-That symlinks the CLI onto your `PATH` and the skill into `~/.claude/skills/todo`.
-Requires Python 3.9+ and nothing else.
+That symlinks the CLI onto your `PATH`, the skill into `~/.claude/skills/todo`, and
+the slash commands into `~/.claude/commands/` (file by file, so it never takes over
+that directory). Requires Python 3.9+ and nothing else.
 
 Or install it as a plugin, since the repo doubles as a single-plugin marketplace:
 
@@ -39,8 +40,22 @@ Or install it as a plugin, since the repo doubles as a single-plugin marketplace
 
 ## Use
 
-Inside Claude Code, just ask — "what do I have open?", "add this to my todos" — and
-the skill drives the CLI. Directly:
+### Slash commands
+
+| Command | Does |
+| --- | --- |
+| `/todo` | Show the list and orient you in it (the skill) |
+| `/todo-list` | Show the list, raw, no commentary |
+| `/todo-add <what is left>` | Record a todo against the current conversation |
+| `/todo-done <id...>` | Mark complete |
+| `/todo-rm <id...>` | Delete outright |
+| `/todo-clear` | Drop everything already done |
+
+`/todo` is the skill, so it also fires on plain language — "what do I have open?",
+"what was I in the middle of?", "add this to my todos". The `/todo-*` commands are
+deterministic: they run the CLI and report, without deciding anything for you.
+
+### CLI
 
 ```sh
 claude-todo                       # open items
