@@ -1,0 +1,13 @@
+{
+  "name": "claude-todo",
+  "owner": {
+    "name": "alexgaoth"
+  },
+  "plugins": [
+    {
+      "name": "todo",
+      "source": "./",
+      "description": "A global todo list where every item links back to the unfinished Claude Code conversation that created it."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "todo",
+  "description": "A global todo list where every item links back to the unfinished Claude Code conversation that created it, so the list says where to walk back in, not just what is left.",
+  "version": "1.0.0",
+  "author": {
+    "name": "alexgaoth"
+  }
+}
